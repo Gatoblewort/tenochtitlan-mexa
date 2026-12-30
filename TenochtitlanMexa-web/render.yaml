@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: tenochtitlan-mexa
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      # Sin DATABASE_URL el juego corre en modo memoria (invitado + cuentas efímeras).
+      # Para cuentas permanentes, crea un Postgres y agrega DATABASE_URL aquí.
